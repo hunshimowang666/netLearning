@@ -3,182 +3,246 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>强化学习教学实验室</title>
+    <title>三亚海深了海洋科技有限公司 GPU 租赁与 Token 购买平台</title>
+    <meta
+      name="description"
+      content="三亚海深了海洋科技有限公司提供面向 AI 训练、推理和模型 API 调用的 GPU 租赁与 Token 售卖服务。"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">RL</span>
-        <div>
-          <h1>强化学习教学实验室</h1>
-          <p>用策略、奖励和探索解释智能体如何学会决策。</p>
-        </div>
-      </div>
+      <a class="brand" href="#home" aria-label="三亚海深了海洋科技有限公司首页">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>
+          <strong>三亚海深了海洋科技有限公司</strong>
+          <small>GPU 租赁 · Token 售卖</small>
+        </span>
+      </a>
       <nav class="nav" aria-label="页面导航">
-        <a href="#lab">实验</a>
-        <a href="#concepts">概念</a>
-        <a href="#quiz">测验</a>
+        <a href="#gpu">GPU 租赁</a>
+        <a href="#tokens">Token 套餐</a>
+        <a href="#calculator">费用估算</a>
+        <a href="#contact">咨询开通</a>
       </nav>
     </header>
 
-    <main>
-      <section class="intro">
-        <div class="intro-copy">
-          <p class="eyebrow">Interactive reinforcement learning course</p>
-          <h2>让智能体在网格世界里学会“下一步”。</h2>
+    <main id="home">
+      <section class="hero">
+        <img src="assets/gpu-cloud-hero.jpg" alt="GPU 服务器机房与算力仪表盘" />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="eyebrow">AI compute infrastructure</p>
+          <h1>GPU 租赁与模型 Token 一站式供应</h1>
           <p>
-            调整学习率、折扣因子和探索率，观察 Q-learning 如何从试错中形成价值估计。
-            每一步都会更新状态、动作、奖励和 Q 值，适合课堂演示和自学复盘。
+            面向训练、微调、推理和 API 调用场景，提供即开即用的高性能 GPU 实例与灵活 Token 包。
+            按小时、按月或按项目采购，让团队把预算花在真正的模型产出上。
           </p>
-        </div>
-        <div class="state-panel" aria-label="当前智能体状态">
-          <div>
-            <span>Episode</span>
-            <strong id="episodeValue">1</strong>
-          </div>
-          <div>
-            <span>累计奖励</span>
-            <strong id="rewardValue">0</strong>
-          </div>
-          <div>
-            <span>步数</span>
-            <strong id="stepValue">0</strong>
+          <div class="hero-actions">
+            <a class="button primary" href="#calculator">立即估算</a>
+            <a class="button ghost" href="#gpu">查看库存</a>
           </div>
         </div>
       </section>
 
-      <section class="lab-section" id="lab">
-        <div class="workspace">
-          <aside class="controls" aria-label="强化学习控制台">
-            <div class="control-header">
-              <h2>Q-learning 控制台</h2>
-              <p>目标：从左上角到达右下角，同时避开惩罚格。</p>
+      <section class="metrics" aria-label="平台核心指标">
+        <article>
+          <span>可用 GPU</span>
+          <strong>128+</strong>
+          <p>覆盖训练、推理、渲染和批处理任务</p>
+        </article>
+        <article>
+          <span>最快交付</span>
+          <strong>5 分钟</strong>
+          <p>完成实例分配、镜像准备和远程访问</p>
+        </article>
+        <article>
+          <span>Token 套餐</span>
+          <strong>4 档</strong>
+          <p>适配测试、开发、生产和企业级调用</p>
+        </article>
+        <article>
+          <span>技术支持</span>
+          <strong>7×12</strong>
+          <p>协助环境配置、故障排查和账单核对</p>
+        </article>
+      </section>
+
+      <section class="section" id="gpu">
+        <div class="section-heading">
+          <p class="eyebrow">GPU rental</p>
+          <h2>按需租用 GPU 算力</h2>
+          <p>为不同规模的 AI 任务选择合适配置，支持按小时试跑和长期包月。</p>
+        </div>
+        <div class="gpu-grid">
+          <article class="product-card">
+            <div class="product-top">
+              <span class="badge">入门推理</span>
+              <strong>RTX 4090</strong>
             </div>
-
-            <label class="slider-row" for="alpha">
-              <span>学习率 α</span>
-              <output id="alphaOut">0.50</output>
-            </label>
-            <input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.5" />
-
-            <label class="slider-row" for="gamma">
-              <span>折扣因子 γ</span>
-              <output id="gammaOut">0.90</output>
-            </label>
-            <input id="gamma" type="range" min="0" max="0.99" step="0.01" value="0.9" />
-
-            <label class="slider-row" for="epsilon">
-              <span>探索率 ε</span>
-              <output id="epsilonOut">0.25</output>
-            </label>
-            <input id="epsilon" type="range" min="0" max="1" step="0.05" value="0.25" />
-
-            <div class="button-row">
-              <button class="icon-button primary" id="stepBtn" type="button" title="执行一步" aria-label="执行一步">
-                <span aria-hidden="true">▶</span>
-              </button>
-              <button class="icon-button" id="runBtn" type="button" title="自动运行" aria-label="自动运行">
-                <span aria-hidden="true">⏵</span>
-              </button>
-              <button class="icon-button" id="resetBtn" type="button" title="重置实验" aria-label="重置实验">
-                <span aria-hidden="true">↺</span>
-              </button>
+            <p>24GB 显存，适合 Stable Diffusion、LoRA 微调、小模型推理。</p>
+            <ul>
+              <li>24GB GDDR6X</li>
+              <li>16 vCPU / 64GB RAM</li>
+              <li>¥6.8 / 小时</li>
+            </ul>
+            <button class="select-gpu" type="button" data-gpu="RTX 4090" data-price="6.8">选择</button>
+          </article>
+          <article class="product-card featured">
+            <div class="product-top">
+              <span class="badge">热门训练</span>
+              <strong>A100 80G</strong>
             </div>
-
-            <div class="explain-box">
-              <h3>更新公式</h3>
-              <p>Q(s,a) ← Q(s,a) + α [ r + γ max Q(s′,a′) − Q(s,a) ]</p>
+            <p>80GB 显存，适合大模型微调、多模态训练和高吞吐推理。</p>
+            <ul>
+              <li>80GB HBM2e</li>
+              <li>32 vCPU / 256GB RAM</li>
+              <li>¥24.0 / 小时</li>
+            </ul>
+            <button class="select-gpu" type="button" data-gpu="A100 80G" data-price="24">选择</button>
+          </article>
+          <article class="product-card">
+            <div class="product-top">
+              <span class="badge">旗舰集群</span>
+              <strong>H100 80G</strong>
             </div>
+            <p>面向高强度训练、长上下文推理和企业级模型服务部署。</p>
+            <ul>
+              <li>80GB HBM3</li>
+              <li>64 vCPU / 512GB RAM</li>
+              <li>¥42.0 / 小时</li>
+            </ul>
+            <button class="select-gpu" type="button" data-gpu="H100 80G" data-price="42">选择</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section band" id="tokens">
+        <div class="section-heading">
+          <p class="eyebrow">Token plans</p>
+          <h2>模型调用 Token 套餐</h2>
+          <p>用于模型 API、应用测试、批量生成和企业生产环境，套餐越高单价越低。</p>
+        </div>
+        <div class="token-table">
+          <div class="table-row table-head">
+            <span>套餐</span>
+            <span>Token 数量</span>
+            <span>适用场景</span>
+            <span>价格</span>
+          </div>
+          <button class="table-row token-option" type="button" data-plan="Starter" data-tokens="100" data-price="39">
+            <span>Starter</span>
+            <span>100 万</span>
+            <span>原型测试、课程演示</span>
+            <strong>¥39</strong>
+          </button>
+          <button class="table-row token-option" type="button" data-plan="Builder" data-tokens="500" data-price="168">
+            <span>Builder</span>
+            <span>500 万</span>
+            <span>应用开发、小规模上线</span>
+            <strong>¥168</strong>
+          </button>
+          <button class="table-row token-option selected" type="button" data-plan="Scale" data-tokens="2000" data-price="598">
+            <span>Scale</span>
+            <span>2000 万</span>
+            <span>批量任务、团队协作</span>
+            <strong>¥598</strong>
+          </button>
+          <button class="table-row token-option" type="button" data-plan="Enterprise" data-tokens="10000" data-price="2680">
+            <span>Enterprise</span>
+            <span>1 亿</span>
+            <span>生产环境、长期调用</span>
+            <strong>¥2680</strong>
+          </button>
+        </div>
+      </section>
+
+      <section class="section calculator" id="calculator">
+        <div class="section-heading">
+          <p class="eyebrow">Cost calculator</p>
+          <h2>费用估算器</h2>
+          <p>先估预算，再决定租多久、买多少 Token。</p>
+        </div>
+        <div class="calc-layout">
+          <form class="calc-panel" aria-label="费用估算表单">
+            <label for="gpuModel">GPU 型号</label>
+            <select id="gpuModel">
+              <option value="6.8">RTX 4090 / ¥6.8 每小时</option>
+              <option value="24" selected>A100 80G / ¥24 每小时</option>
+              <option value="42">H100 80G / ¥42 每小时</option>
+            </select>
+
+            <label for="gpuCount">GPU 数量</label>
+            <input id="gpuCount" type="number" min="1" max="32" value="2" />
+
+            <label for="hours">租赁时长</label>
+            <input id="hours" type="number" min="1" max="720" value="24" />
+
+            <label for="tokenPlan">Token 套餐</label>
+            <select id="tokenPlan">
+              <option value="39">Starter / ¥39</option>
+              <option value="168">Builder / ¥168</option>
+              <option value="598" selected>Scale / ¥598</option>
+              <option value="2680">Enterprise / ¥2680</option>
+            </select>
+          </form>
+          <aside class="quote-card" aria-live="polite">
+            <span>预估总价</span>
+            <strong id="totalPrice">¥1,750</strong>
+            <p id="quoteDetail">2 张 A100 80G × 24 小时，加 Scale Token 套餐。</p>
+            <a class="button primary" href="#contact">提交需求</a>
           </aside>
-
-          <section class="simulation" aria-label="Gridworld 强化学习演示">
-            <div class="canvas-wrap">
-              <canvas id="gridCanvas" width="720" height="720" aria-label="强化学习网格世界"></canvas>
-            </div>
-            <div class="readout">
-              <div>
-                <span>状态</span>
-                <strong id="stateText">(0, 0)</strong>
-              </div>
-              <div>
-                <span>动作</span>
-                <strong id="actionText">等待</strong>
-              </div>
-              <div>
-                <span>即时奖励</span>
-                <strong id="instantRewardText">0</strong>
-              </div>
-              <div>
-                <span>策略</span>
-                <strong id="policyText">探索/利用</strong>
-              </div>
-            </div>
-          </section>
         </div>
       </section>
 
-      <section class="concepts" id="concepts">
-        <div class="section-title">
-          <p class="eyebrow">Core ideas</p>
-          <h2>强化学习的四个基本部件</h2>
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Why us</p>
+          <h2>从算力到调用额度一起交付</h2>
         </div>
-        <div class="concept-grid">
+        <div class="feature-grid">
           <article>
-            <span class="chip">Agent</span>
-            <h3>智能体</h3>
-            <p>做出动作的学习者，例如游戏角色、机器人或推荐系统。</p>
+            <h3>预装 AI 环境</h3>
+            <p>常用 CUDA、PyTorch、Jupyter、ComfyUI 镜像可选，减少装环境时间。</p>
           </article>
           <article>
-            <span class="chip">Environment</span>
-            <h3>环境</h3>
-            <p>智能体互动的世界，会返回下一个状态和奖励。</p>
+            <h3>弹性扩容</h3>
+            <p>短期冲刺按小时，稳定业务按月包机，支持多卡和多实例组合。</p>
           </article>
           <article>
-            <span class="chip">Reward</span>
-            <h3>奖励</h3>
-            <p>对动作结果的反馈，指导智能体偏向长期收益更高的行为。</p>
+            <h3>账单清晰</h3>
+            <p>GPU、存储、Token 套餐分项展示，方便团队内部核算成本。</p>
           </article>
           <article>
-            <span class="chip">Policy</span>
-            <h3>策略</h3>
-            <p>从状态到动作的选择规则，可以随机探索，也可以利用当前最优动作。</p>
+            <h3>专人对接</h3>
+            <p>按任务类型推荐配置，协助远程连接、端口开放和模型部署。</p>
           </article>
         </div>
       </section>
 
-      <section class="timeline">
-        <div class="section-title">
-          <p class="eyebrow">Learning loop</p>
-          <h2>一次训练循环</h2>
+      <section class="section contact" id="contact">
+        <div>
+          <p class="eyebrow">Start now</p>
+          <h2>提交需求，获取开通方案</h2>
+          <p>留下你的任务类型和预算范围，我们会给出推荐配置、预计费用和交付时间。</p>
         </div>
-        <ol>
-          <li><strong>观察状态</strong><span>智能体读取当前位置和环境信息。</span></li>
-          <li><strong>选择动作</strong><span>按 ε-greedy 在探索与利用之间切换。</span></li>
-          <li><strong>获得反馈</strong><span>环境返回奖励和新的状态。</span></li>
-          <li><strong>更新价值</strong><span>用贝尔曼目标修正 Q 值。</span></li>
-        </ol>
-      </section>
-
-      <section class="quiz" id="quiz">
-        <div class="section-title">
-          <p class="eyebrow">Quick check</p>
-          <h2>一分钟测验</h2>
-        </div>
-        <div class="quiz-box">
-          <p id="quizQuestion">在 ε-greedy 策略中，ε 越大通常意味着什么？</p>
-          <div class="quiz-options">
-            <button type="button" data-correct="false">更少探索，更多利用</button>
-            <button type="button" data-correct="true">更多随机探索</button>
-            <button type="button" data-correct="false">学习率固定为 0</button>
-          </div>
-          <p id="quizFeedback" aria-live="polite"></p>
-        </div>
+        <form class="contact-form">
+          <input type="text" placeholder="称呼 / 公司" aria-label="称呼或公司" />
+          <input type="tel" placeholder="手机号 / 微信" aria-label="联系方式" />
+          <select aria-label="需求类型">
+            <option>GPU 租赁</option>
+            <option>Token 购买</option>
+            <option>GPU + Token 组合</option>
+          </select>
+          <textarea placeholder="简单描述你的模型、显存需求或每日调用量" aria-label="需求描述"></textarea>
+          <button class="button primary" type="button" id="submitLead">获取报价</button>
+          <p id="leadMessage" aria-live="polite"></p>
+        </form>
       </section>
     </main>
 
     <footer>
-      <p>适合课程导入、课堂演示和强化学习入门练习。</p>
+      <p>三亚海深了海洋科技有限公司 · 按需算力、灵活 Token、快速交付</p>
     </footer>
 
     <script src="script.js"></script>
